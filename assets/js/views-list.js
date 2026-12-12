@@ -384,6 +384,8 @@
               '<div class="meta"><dt>Lien</dt><dd>' + (a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer" style="color:var(--brand)">Ouvrir l\'annonce</a>' : '—') + '</dd></div>' +
             '</dl>' +
 
+            docsBlock(a) +
+
             '<div class="stack-2">' +
               '<div class="row-between"><h4>Notes</h4><span class="tiny muted">' + (a.notes || []).length + '</span></div>' +
               '<div class="row" style="align-items:flex-start">' +
@@ -449,12 +451,32 @@
         App.render(); App.openDetail(id);
         UI.toast('Relance repoussée au ' + UI.fmtDate(next, true) + '.');
       });
+      const prep = host.querySelector('[data-prepare-cv]');
+      if (prep) prep.addEventListener('click', function () { App.prepareDocuments(id); });
       const edit = host.querySelector('[data-edit]');
       if (edit) edit.addEventListener('click', function () { openEdit(a); });
       const del = host.querySelector('[data-delete]');
       if (del) del.addEventListener('click', function () { deleteApplication(id); });
     }
   };
+
+  /* ---------- CV Atelier: documents prepared for this application ---------- */
+  function docsBlock(a) {
+    const docs = a.documents || null;
+    const lang = docs ? (docs.letterLang === 'en' ? 'anglais' : docs.letterLang === 'both' ? 'français + anglais' : 'français') : '';
+    const meta = docs
+      ? '<p class="small" style="margin:0 0 8px">Préparés le <b>' + esc(UI.fmtDate(String(docs.preparedAt).slice(0, 10), true)) + '</b>' +
+        ' · modèle ' + esc(docs.cvTemplate || '—') + ' · lettre en ' + esc(lang) +
+        (docs.generations > 1 ? ' · ' + docs.generations + ' versions' : '') + '</p>'
+      : '<p class="small muted" style="margin:0 0 8px">Rien de préparé pour cette candidature. CV Atelier reprend votre CV et écrit la lettre adressée à ' + esc(a.company) + ', puis revient ici.</p>';
+    return '<div class="card card-pad" style="border-color:color-mix(in srgb,var(--brand) 22%,var(--line))">' +
+      '<div class="row-between" style="margin-bottom:6px"><h4 style="margin:0">CV et lettre</h4>' +
+      (docs ? '<span class="badge badge-ok">Préparés</span>' : '<span class="badge">À faire</span>') + '</div>' +
+      meta +
+      '<div class="row"><button class="btn btn-sm ' + (docs ? '' : 'btn-primary') + '" data-prepare-cv>' + UI.icon('file') +
+      (docs ? 'Rouvrir dans CV Atelier' : 'Préparer le CV et la lettre') + '</button></div>' +
+      '</div>';
+  }
 
   function openEdit(a) {
     const sources = Store.SOURCES.map(function (s) { return '<option' + (a.source === s ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('');
