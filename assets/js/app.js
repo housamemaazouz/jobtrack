@@ -51,7 +51,10 @@
   /* ---------- routing ---------- */
   function parseHash() {
     const raw = (location.hash || '').replace(/^#/, '');
-    if (raw.indexOf('/candidature/') === 0) return { route: currentRoute, detail: raw.replace('/candidature/', '') };
+    if (raw.indexOf('/candidature/') === 0) {
+      const route = currentRoute === 'applications' || currentRoute === 'board' ? currentRoute : 'applications';
+      return { route: route, detail: raw.replace('/candidature/', '') };
+    }
     return { route: ROUTES[raw] || 'overview', detail: null };
   }
 
@@ -86,6 +89,11 @@
     const crumb = document.querySelector('[data-crumb]');
     if (crumb) crumb.innerHTML = '<b>' + UI.esc(TITLES[parsed.route] || 'Relance') + '</b>';
     document.title = (TITLES[parsed.route] || 'Relance') + ' — Relance';
+    /* a link like #/candidature/<id> (from CV Atelier) opens the fiche itself */
+    if (parsed.detail && Store.byId(parsed.detail)) {
+      const drawerHost = document.getElementById('drawer-host');
+      if (drawerHost && !drawerHost.innerHTML) App.openDetail(parsed.detail);
+    }
     if (!EMBED) window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
     App.refreshCounts();
   };
@@ -177,10 +185,11 @@
 
   /** Pull what CV Atelier produced into the application timelines. Idempotent. */
   App.syncDocuments = function () {
-    if (!window.Bridge) return 0;
+    const touched = [];
+    if (!window.Bridge) return touched;
     let pending = [];
-    try { pending = Bridge.pendingPrepared(); } catch (e) { return 0; }
-    if (!pending.length) return 0;
+    try { pending = Bridge.pendingPrepared(); } catch (e) { return touched; }
+    if (!pending.length) return touched;
     let n = 0;
     pending.forEach(function (p) {
       if (!p || !p.appId) return;
@@ -204,10 +213,23 @@
         text: 'CV et lettre préparés avec CV Atelier — modèle ' + (p.cvTemplate || '—') + ', lettre en ' + lang
       });
       n += 1;
+      touched.push(p.appId);
     });
     if (n) { Store.save(); }
-    return n;
+    return touched;
   };
+
+  /** After CV Atelier wrote something: refresh the view and any open drawer. */
+  function afterSync(touched) {
+    if (!touched || !touched.length) return;
+    App.render();
+    const open = currentParam && Store.byId(currentParam);
+    if (open) App.openDetail(currentParam);
+    UI.toast('CV et lettre enregistrés sur la fiche.', {
+      actionLabel: 'Voir',
+      onAction: function () { App.openDetail(open ? currentParam : touched[0]); }
+    });
+  }
 
   /* ---------- new application ---------- */
   App.newApplication = function () {
@@ -443,14 +465,9 @@
     App.syncDocuments();
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState !== 'visible') return;
-      if (App.syncDocuments()) {
-        App.render();
-        UI.toast('CV et lettre enregistrés sur la fiche.', { actionLabel: 'Voir', onAction: function () { /* keep */ } });
-      }
+      afterSync(App.syncDocuments());
     });
-    window.addEventListener('focus', function () {
-      if (App.syncDocuments()) App.render();
-    });
+    window.addEventListener('focus', function () { afterSync(App.syncDocuments()); });
     if (EMBED) document.body.classList.add('embed');
     App.applyTheme();
     document.querySelectorAll('[data-nav]').forEach(function (el) {
