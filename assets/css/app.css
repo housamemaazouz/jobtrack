@@ -216,7 +216,8 @@ body.app-body { background: var(--bg); overflow-x: hidden; }
 .kcard .k-company { font-size: .82rem; font-weight: 620; display: flex; align-items: center; gap: 7px; }
 .kcard .k-role { font-size: .78rem; color: var(--muted); line-height: 1.35; }
 .kcard .k-foot { display: flex; align-items: center; gap: 5px; font-size: .71rem; color: var(--muted-2); white-space: nowrap; min-width: 0; }
-.kcard .k-foot .k-meta { overflow: hidden; text-overflow: ellipsis; }
+.kcard .k-foot .k-meta { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.kcard .k-foot .k-days { flex: none; }
 .kcard .k-foot .badge { margin-left: auto; flex: none; height: 18px; padding: 0 6px; font-size: .64rem; }
 .kcard .k-foot .avatar { width: 18px; height: 18px; border-radius: 5px; font-size: .58rem; }
 .k-empty { padding: 14px 10px; border: 1px dashed var(--line-strong); border-radius: var(--r-sm); font-size: .76rem; color: var(--muted-2); text-align: center; }
