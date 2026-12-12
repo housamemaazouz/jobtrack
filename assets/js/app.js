@@ -131,6 +131,84 @@
     }
   };
 
+  /* ---------- CV Atelier (shared origin, see assets/js/bridge.js) ---------- */
+  App.cvAtelierURL = function () {
+    if (window.CV_ATELIER_BASE) return window.CV_ATELIER_BASE;
+    if (location.pathname.indexOf('/jobtrack/') === 0) return location.origin + '/cv-studio/';
+    return '../cv-studio/';
+  };
+
+  function roleKeywords(a) {
+    const stop = ['de', 'du', 'des', 'en', 'et', 'a', 'au', 'aux', 'le', 'la', 'les', 'un', 'une', 'pour', 'sur', 'junior', 'senior', 'h/f'];
+    const words = String(a.role || '').toLowerCase()
+      .split(/[^a-zà-ÿ0-9+#.\-]+/i)
+      .map(function (w) { return w.replace(/^[.,]+|[.,]+$/g, ''); })
+      .filter(function (w) { return w.length > 2 && stop.indexOf(w) === -1; });
+    const tags = (a.tags || []).filter(function (t) { return t && t.toLowerCase() !== 'priorité'; });
+    return words.concat(tags).filter(function (w, i, arr) { return arr.indexOf(w) === i; }).slice(0, 6);
+  }
+
+  /** Write the brief for this application and open CV Atelier on its letter page. */
+  App.prepareDocuments = function (appId) {
+    const a = Store.byId(appId);
+    if (!a) return;
+    if (!window.Bridge) { UI.toast('CV Atelier est injoignable depuis ce navigateur.'); return; }
+    const keywords = roleKeywords(a);
+    let brief = null;
+    try {
+      brief = Bridge.saveBrief({
+        appId: a.id, company: a.company, role: a.role, city: a.city || '',
+        url: a.url || '', contact: (a.contact && a.contact.name) || '',
+        keywords: keywords, lang: 'fr', tone: 'formal'
+      });
+    } catch (e) { /* storage blocked: the URL below still carries the job */ }
+    const q = [
+      'app=' + encodeURIComponent(a.id),
+      brief ? 'brief=' + encodeURIComponent(brief.id) : '',
+      'job=' + encodeURIComponent(a.role || ''),
+      'company=' + encodeURIComponent(a.company || ''),
+      'city=' + encodeURIComponent(a.city || ''),
+      'keywords=' + encodeURIComponent(keywords.join(',')),
+      'lang=fr', 'tone=formal'
+    ].filter(Boolean).join('&');
+    window.open(App.cvAtelierURL() + 'cover-letter.html?' + q, '_blank', 'noopener');
+    UI.toast('CV Atelier ouvert pour ' + a.company + '. Revenez ici : la fiche se met à jour toute seule.');
+  };
+
+  /** Pull what CV Atelier produced into the application timelines. Idempotent. */
+  App.syncDocuments = function () {
+    if (!window.Bridge) return 0;
+    let pending = [];
+    try { pending = Bridge.pendingPrepared(); } catch (e) { return 0; }
+    if (!pending.length) return 0;
+    let n = 0;
+    pending.forEach(function (p) {
+      if (!p || !p.appId) return;
+      const app = Store.byId(p.appId);
+      try { Bridge.markSeen(p.appId, p.at); } catch (e) { /* ignore */ }
+      if (!app) return;
+      const lang = p.letterLang === 'en' ? 'anglais' : p.letterLang === 'both' ? 'français + anglais' : 'français';
+      app.documents = {
+        preparedAt: p.at,
+        cvTemplate: p.cvTemplate || '',
+        letterLang: p.letterLang || 'fr',
+        letterTone: p.letterTone || '',
+        subject: p.subject || '',
+        generations: p.generations || 1
+      };
+      app.events = app.events || [];
+      app.events.push({
+        id: 'ev-doc-' + Date.now().toString(36) + n,
+        at: (p.at || '').slice(0, 10),
+        type: 'document',
+        text: 'CV et lettre préparés avec CV Atelier — modèle ' + (p.cvTemplate || '—') + ', lettre en ' + lang
+      });
+      n += 1;
+    });
+    if (n) { Store.save(); }
+    return n;
+  };
+
   /* ---------- new application ---------- */
   App.newApplication = function () {
     const today = UI.today();
@@ -217,6 +295,7 @@
     { id: 'go-board', label: 'Ouvrir le tableau des étapes', words: 'kanban board colonnes etapes tableau', icon: 'board', keys: 'G B', run: function () { App.go('/tableau'); } },
     { id: 'go-analytics', label: 'Ouvrir l\'analytique', words: 'graphiques stats analytique entonnoir sources', icon: 'chart', keys: 'G A', run: function () { App.go('/analytique'); } },
     { id: 'go-settings', label: 'Ouvrir les paramètres', words: 'reglages settings profil donnees', icon: 'settings', keys: 'G P', run: function () { App.go('/parametres'); } },
+    { id: 'cv-atelier', label: 'Ouvrir CV Atelier (CV et lettres)', words: 'cv lettre motivation atelier documents', icon: 'file', keys: '', run: function () { window.open(App.cvAtelierURL(), '_blank', 'noopener'); } },
     { id: 'new-app', label: 'Nouvelle candidature', words: 'ajouter creer nouvelle', icon: 'plus', keys: 'N', run: function () { App.newApplication(); } },
     { id: 'export', label: 'Exporter les données (JSON)', words: 'sauvegarde backup json', icon: 'download', keys: '', run: function () { App.exportData(); } },
     { id: 'import', label: 'Importer un fichier JSON', words: 'restaurer charger json', icon: 'upload', keys: '', run: function () { App.importData(); } },
@@ -317,7 +396,8 @@
       ['G puis P', 'Paramètres'],
       ['/', 'Rechercher dans les candidatures'],
       ['D', 'Thème clair / sombre'],
-      ['Échap', 'Fermer le panneau ou la fenêtre']
+      ['Échap', 'Fermer le panneau ou la fenêtre'],
+      ['Sur une fiche', 'Préparer le CV et la lettre dans CV Atelier']
     ];
     UI.modal({
       title: 'Raccourcis clavier',
@@ -360,6 +440,17 @@
   /* ---------- boot ---------- */
   function boot() {
     Store.init();
+    App.syncDocuments();
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState !== 'visible') return;
+      if (App.syncDocuments()) {
+        App.render();
+        UI.toast('CV et lettre enregistrés sur la fiche.', { actionLabel: 'Voir', onAction: function () { /* keep */ } });
+      }
+    });
+    window.addEventListener('focus', function () {
+      if (App.syncDocuments()) App.render();
+    });
     if (EMBED) document.body.classList.add('embed');
     App.applyTheme();
     document.querySelectorAll('[data-nav]').forEach(function (el) {
