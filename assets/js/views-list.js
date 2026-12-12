@@ -466,8 +466,7 @@
     const lang = docs ? (docs.letterLang === 'en' ? 'anglais' : docs.letterLang === 'both' ? 'français + anglais' : 'français') : '';
     const meta = docs
       ? '<p class="small" style="margin:0 0 8px">Préparés le <b>' + esc(UI.fmtDate(String(docs.preparedAt).slice(0, 10), true)) + '</b>' +
-        ' · modèle ' + esc(docs.cvTemplate || '—') + ' · lettre en ' + esc(lang) +
-        (docs.generations > 1 ? ' · ' + docs.generations + ' versions' : '') + '</p>'
+        ' · modèle ' + esc(docs.cvTemplate || '—') + ' · lettre en ' + esc(lang) + '</p>'
       : '<p class="small muted" style="margin:0 0 8px">Rien de préparé pour cette candidature. CV Atelier reprend votre CV et écrit la lettre adressée à ' + esc(a.company) + ', puis revient ici.</p>';
     return '<div class="card card-pad" style="border-color:color-mix(in srgb,var(--brand) 22%,var(--line))">' +
       '<div class="row-between" style="margin-bottom:6px"><h4 style="margin:0">CV et lettre</h4>' +
