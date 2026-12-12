@@ -230,6 +230,35 @@
   };
 
   /* ================= settings ================= */
+  /* The profile is shared with CV Atelier through assets/js/bridge.js: the CV
+     lives once, in this browser, and both apps read and write the same copy. */
+  function sharedProfileCard() {
+    var prof = window.Bridge ? Bridge.readProfile() : null;
+    var isSample = !!(prof && prof.isSample);
+    if (isSample) prof = { identity: {}, contact: {}, updatedAt: prof.updatedAt };
+    var id = (prof && prof.identity) || {};
+    var ct = (prof && prof.contact) || {};
+    var field = function (key, label, value, type, placeholder) {
+      return '<label class="field"><span class="label">' + label + '</span><input class="input" data-profile="' + key + '" type="' + (type || 'text') +
+        '" value="' + esc(value || '') + '" placeholder="' + esc(placeholder || '') + '"></label>';
+    };
+    var stamp = isSample
+      ? 'CV Atelier affiche encore son exemple de CV. Ce que vous saisissez ici le remplace dans les deux applications.'
+      : prof && prof.updatedAt
+        ? 'Dernière modification : ' + UI.fmtDate(String(prof.updatedAt).slice(0, 10), true) + ' (' + (prof.updatedBy === 'relance' ? 'ici' : 'CV Atelier') + ')'
+        : 'Pas encore de profil partagé — remplissez un champ pour le créer.';
+    return '<section class="card" id="profil-partage"><div class="card-head"><h3>Profil partagé</h3>' +
+        '<span class="badge">' + (isSample ? 'exemple à remplacer' : prof ? 'CV Atelier connecté' : 'à créer') + '</span></div><div class="card-body stack-3">' +
+        '<p class="hint">C\'est votre CV : identité, contact, titre. Il est écrit une seule fois dans ce navigateur, et CV Atelier lit exactement le même. Modifiez ici ou dans l\'éditeur de CV, l\'autre le voit au prochain chargement.</p>' +
+        '<div class="grid-2" style="gap:12px">' + field('firstName', 'Prénom', id.firstName, 'text', 'Houssam') + field('lastName', 'Nom', id.lastName, 'text', 'El Amrani') + '</div>' +
+        '<div class="grid-2" style="gap:12px">' + field('headline', 'Titre professionnel', id.headline, 'text', 'Développeur full-stack') + field('email', 'E-mail', ct.email, 'email', 'vous@exemple.com') + '</div>' +
+        '<div class="grid-2" style="gap:12px">' + field('phone', 'Téléphone', ct.phone, 'tel', '+212 6 00 00 00 00') + field('city', 'Ville', ct.city, 'text', 'Casablanca') + '</div>' +
+        '<div class="grid-2" style="gap:12px">' + field('linkedin', 'LinkedIn', ct.linkedin, 'text', 'linkedin.com/in/…') + '<div class="field"><span class="label">CV complet</span>' +
+          '<a class="btn btn-sm" href="' + (window.App && App.cvAtelierURL ? App.cvAtelierURL() : 'https://housamemaazouz.github.io/cv-studio/') + 'builder.html" target="_blank" rel="noopener" style="justify-content:center">' + UI.icon('file') + 'Ouvrir l\'éditeur de CV</a></div></div>' +
+        '<p class="tiny muted" style="margin:0" data-profile-state>' + esc(stamp) + '</p>' +
+        '</div></section>';
+  }
+
   Views.settings = {
     render: function () {
       const st = Store.get().settings;
@@ -257,6 +286,8 @@
               '</div>' +
               '<p class="hint">Ces informations restent dans votre navigateur. Rien n\'est envoyé sur un serveur.</p>' +
             '</div></section>' +
+
+            sharedProfileCard() +
 
             '<section class="card" id="apparence"><div class="card-head"><h3>Apparence</h3></div><div class="card-body">' +
               '<div class="setting-row"><div><div class="label">Thème</div><div class="hint">Suit le système par défaut, ou forcez clair / sombre.</div></div>' +
@@ -301,6 +332,27 @@
         el.addEventListener('change', handler);
         if (el.tagName === 'INPUT' && el.type === 'text') el.addEventListener('blur', handler);
       });
+      var profFields = document.querySelectorAll('[data-profile]');
+      profFields.forEach(function (el) {
+        var save = function () {
+          if (!window.Bridge) return;
+          var patch = { identity: {}, contact: {} };
+          profFields.forEach(function (i) {
+            var k = i.getAttribute('data-profile');
+            var v = i.value.trim();
+            if (k === 'firstName' || k === 'lastName' || k === 'headline') patch.identity[k] = v;
+            else patch.contact[k] = v;
+          });
+          Bridge.writeProfile(Object.assign({ isSample: false }, patch), 'relance');
+          var name = [patch.identity.firstName, patch.identity.lastName].filter(Boolean).join(' ');
+          if (name) Store.updateSettings({ userName: name });
+          var stateEl = document.querySelector('[data-profile-state]');
+          if (stateEl) stateEl.textContent = 'Enregistré dans le profil partagé — CV Atelier le lira au prochain chargement.';
+        };
+        el.addEventListener('change', save);
+        if (el.tagName === 'INPUT') el.addEventListener('blur', save);
+      });
+
       document.querySelectorAll('[data-toggle]').forEach(function (el) {
         el.addEventListener('change', function () {
           const patch = {};
