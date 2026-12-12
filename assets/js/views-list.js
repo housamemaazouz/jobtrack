@@ -249,7 +249,7 @@
             '<div class="k-company">' + companyAvatar(a) + '<span class="truncate">' + esc(a.company) + '</span></div>' +
             '<div class="k-role">' + esc(a.role) + '</div>' +
             '<div class="k-foot">' +
-              '<span class="k-meta">' + (a.city ? esc(a.city) + ' · ' : '') + (days === 0 ? 'auj.' : days + ' j') + '</span>' +
+              '<span class="k-days" title="' + esc(a.city || '') + '">' + (days === 0 ? 'auj.' : days + ' j') + '</span>' +
               (late ? '<span class="badge badge-warn">relance</span>' : '') +
             '</div>' +
             '</article>';
