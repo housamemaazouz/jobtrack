@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relance — le suivi de candidatures qui tient vos promesses</title>
+<meta name="description" content="Relance rassemble vos candidatures, vos relances et vos entretiens dans un tableau de bord clair. Sans compte, données locales, export JSON.">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:title" content="Relance — le suivi de candidatures qui tient vos promesses">
+<meta property="og:description" content="Vos candidatures, vos relances et vos entretiens dans un seul tableau de bord.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M8 21c4.5 0 5.5-11 10-11s5.5 11 7 11' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='21' r='2' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/css/base.css">
+<script>
+  /* follow the visitor's system theme on the marketing page too */
+  try {
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body class="landing">
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<header class="site-nav" data-navbar>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17c3.6 0 4.4-9 8-9s4.4 9 6 9"/><circle cx="19" cy="17" r="1.6" fill="currentColor" stroke="none"/></svg></span>
+      Relance
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#produit">Produit</a>
+      <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="app.html">Se connecter</a>
+      <a class="btn btn-primary btn-sm" href="app.html">Ouvrir l'application</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="pill">Nouveau</span> Relances et objectif hebdomadaire</span>
+        <h1>Votre recherche d'emploi, <em>enfin</em> sous contrôle.</h1>
+        <p class="hero-sub">Relance rassemble vos candidatures, vos relances et vos entretiens dans un seul tableau de bord. Vous voyez d'un coup d'œil où ça bloque, et ce qu'il faut faire aujourd'hui.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="app.html">
+            Ouvrir l'application
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-outline btn-lg" href="#produit">Voir le tableau de bord</a>
+        </div>
+        <p class="hero-note">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Sans compte</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Données dans votre navigateur</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Export JSON à tout moment</span>
+        </p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="browser">
+          <div class="browser-bar">
+            <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="browser-url">relance.app / vue d'ensemble</span>
+          </div>
+          <div class="browser-stage" data-shot data-src="app.html?embed=1#/vue">
+            <iframe title="Aperçu du tableau de bord Relance" src="app.html?embed=1#/vue" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGOS -->
+  <section class="logos">
+    <div class="wrap">
+      <p>Entreprises suivies dans la démo</p>
+      <div class="logo-row" aria-label="Exemples d'entreprises">
+        <span>Attijariwafa</span><span>OCP Group</span><span>Capgemini</span><span>Sopra HR</span><span>Inwi</span><span>HPS</span><span>CGI</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT -->
+  <section class="section" id="produit">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Le produit</span>
+        <h2 style="margin-top:12px">Un tableau de bord qui répond à la seule bonne question</h2>
+        <p>Où est-ce que ça bloque ? Combien de réponses pour combien d'envois ? Qu'est-ce qui doit sortir cette semaine ? Relance calcule tout à partir de vos candidatures, sans tableur à maintenir.</p>
+      </div>
+
+      <div class="feature reveal">
+        <div class="feature-copy">
+          <h3>Des chiffres qui veulent dire quelque chose</h3>
+          <p>Taux de réponse, entonnoir de conversion, délai moyen de retour, meilleure source : vos données deviennent une stratégie au lieu d'une pile d'e-mails.</p>
+          <ul class="feature-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Volume hebdomadaire sur 12 semaines</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Entonnoir envoyées → réponses → entretiens → offres</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Répartition par source et par ville</li>
+          </ul>
+        </div>
+        <div class="feature-media">
+          <div class="feature-frame">
+            <div class="stage" data-shot data-base="1120" data-src="app.html?embed=1#/analytique">
+              <iframe title="Aperçu de la page analytique" src="app.html?embed=1#/analytique" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature reveal">
+        <div class="feature-copy">
+          <h3>Un tableau Kanban pour faire avancer chaque dossier</h3>
+          <p>Cinq étapes, du premier envoi à l'offre. Glissez une carte, l'historique se met à jour tout seul : la date, l'étape précédente, la relance à venir.</p>
+          <ul class="feature-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Glisser-déposer, et flèches ← → au clavier</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Badge de relance sur les dossiers qui traînent</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Chaque changement est annulable</li>
+          </ul>
+        </div>
+        <div class="feature-media">
+          <div class="feature-frame">
+            <div class="stage" data-shot data-base="1120" data-src="app.html?embed=1#/tableau">
+              <iframe title="Aperçu du tableau des étapes" src="app.html?embed=1#/tableau" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature reveal">
+        <div class="feature-copy">
+          <h3>Une fiche par candidature, pas un tableau de plus</h3>
+          <p>Contact, lien de l'annonce, salaire visé, notes d'entretien, historique complet : tout ce que vous ne voulez pas chercher dans votre boîte mail un mois plus tard.</p>
+          <ul class="feature-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Recherche instantanée sur toutes les fiches</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Filtres par étape, source et relances en retard</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Palette de commandes au clavier (⌘K)</li>
+          </ul>
+        </div>
+        <div class="feature-media">
+          <div class="feature-frame">
+            <div class="stage" data-shot data-base="1120" data-src="app.html?embed=1#/candidatures">
+              <iframe title="Aperçu de la liste des candidatures" src="app.html?embed=1#/candidatures" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="section" id="fonctionnalites" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Comment ça marche</span>
+        <h2 style="margin-top:12px">Trois gestes, et votre recherche devient lisible</h2>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <span class="step-n">1</span>
+          <h4>Ajoutez une candidature</h4>
+          <p>Entreprise, poste, date, source. Dix secondes. Le raccourci <span class="kbd">N</span> l'ouvre depuis n'importe quelle page.</p>
+        </article>
+        <article class="step reveal">
+          <span class="step-n">2</span>
+          <h4>Faites-la avancer</h4>
+          <p>Une réponse, un entretien, un refus : faites glisser la carte. L'historique et les statistiques suivent automatiquement.</p>
+        </article>
+        <article class="step reveal">
+          <span class="step-n">3</span>
+          <h4>Relancez au bon moment</h4>
+          <p>Planifiez une relance à chaque envoi. Le tableau de bord vous la remonte dès qu'elle est due, avec la fiche à ouvrir.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="tarifs" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Tarifs</span>
+        <h2 style="margin-top:12px">Gratuit pour commencer, sans carte bancaire</h2>
+        <p>L'application que vous venez d'ouvrir est la version gratuite : tout fonctionne dans votre navigateur, sans limite de candidatures.</p>
+        <div class="price-toggle" role="group" aria-label="Périodicité">
+          <button type="button" data-period="month" aria-pressed="true">Mensuel</button>
+          <button type="button" data-period="year" aria-pressed="false">Annuel<span class="save">−20 %</span></button>
+        </div>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <div><div class="plan-name">Gratuit</div><div class="plan-price"><b>0 €</b><span>/ toujours</span></div></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Candidatures illimitées</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Tableau, liste, analytique</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Export et import JSON</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Données stockées sur l'appareil</li>
+          </ul>
+          <a class="btn" href="app.html">Commencer</a>
+        </article>
+        <article class="plan featured">
+          <div><div class="plan-name">Pro</div><div class="plan-price"><b data-price="pro">4,90 €</b><span data-period-label>/ mois</span></div></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Tout le gratuit</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Synchronisation entre appareils</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Rappels de relance par e-mail</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Modèles de relance et de remerciement</li>
+          </ul>
+          <a class="btn btn-primary" href="app.html">Essayer Pro</a>
+        </article>
+        <article class="plan">
+          <div><div class="plan-name">Équipe</div><div class="plan-price"><b data-price="team">12 €</b><span data-period-label>/ utilisateur</span></div></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Espaces partagés (écoles, cabinets)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Suivi des cohortes et export CSV</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Rôles et permissions</li>
+          </ul>
+          <a class="btn" href="app.html">Nous contacter</a>
+        </article>
+      </div>
+      <p class="disclaimer">Démonstration : aucun paiement n'est traité sur ce site. Les offres Pro et Équipe illustrent l'interface de tarification.</p>
+    </div>
+  </section>
+
+  <!-- QUOTES -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Ce qu'en disent les utilisateurs</span>
+        <h2 style="margin-top:12px">« Je sais enfin où j'en suis »</h2>
+      </div>
+      <div class="quotes">
+        <blockquote class="quote">
+          <p>« Avant, je relançais au hasard. Maintenant je vois les sept dossiers qui dorment depuis trois semaines, et je m'en occupe en dix minutes le lundi matin. »</p>
+          <footer><span class="avatar">SB</span><span><span class="who">Salma B.</span><br><span class="role">Développeuse back-end, Casablanca</span></span></footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p>« L'entonnoir m'a montré que mes candidatures spontanées ne donnaient rien et que LinkedIn marchait trois fois mieux. J'ai changé ma façon de postuler. »</p>
+          <footer><span class="avatar">YB</span><span><span class="who">Yassine B.</span><br><span class="role">Ingénieur logiciel, Rabat</span></span></footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p>« Le Kanban au clavier, c'est ce qui m'a convaincu. Je fais avancer mes dossiers sans lâcher le clavier, et chaque changement est annulable. »</p>
+          <footer><span class="avatar">ME</span><span><span class="who">Mehdi E.</span><br><span class="role">Consultant IT, Fès</span></span></footer>
+        </blockquote>
+      </div>
+      <p class="disclaimer">Témoignages illustratifs, rédigés pour la démonstration du produit.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 style="margin-top:12px">Les questions qu'on nous pose</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Où sont stockées mes données ?<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <div class="answer">Dans le stockage local de votre navigateur (<span class="mono">localStorage</span>). Rien n'est envoyé à un serveur : aucune inscription, aucun compte, aucun cookie de suivi. Si vous videz les données du site, vos candidatures disparaissent — pensez à exporter.</div>
+        </details>
+        <details>
+          <summary>Puis-je récupérer mes données ailleurs ?<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <div class="answer">Oui. Paramètres → Exporter produit un fichier JSON lisible, et Importer le recharge sur un autre navigateur ou un autre appareil. C'est le même format que celui utilisé par les données de démonstration.</div>
+        </details>
+        <details>
+          <summary>Est-ce que ça marche sur téléphone ?<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <div class="answer">Oui : menu latéral escamotable, tableau qui défile, cartes Kanban lisibles et fiche candidature en plein écran. Testé à 390 px de large.</div>
+        </details>
+        <details>
+          <summary>Le Kanban fonctionne-t-il au clavier ?<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <div class="answer">Oui. Tabulation pour atteindre une carte, flèches ← → pour la changer d'étape, Entrée pour ouvrir la fiche. Les raccourcis <span class="kbd">G</span> <span class="kbd">C</span>, <span class="kbd">N</span> ou <span class="kbd">⌘K</span> évitent la souris.</div>
+        </details>
+        <details>
+          <summary>Combien ça coûte vraiment ?<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <div class="answer">La version que vous pouvez ouvrir ici est gratuite et complète. Les offres Pro et Équipe sont des maquettes de tarification : aucun paiement n'est possible sur ce site.</div>
+        </details>
+        <details>
+          <summary>Qui a fait ce site ?<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <div class="answer">C'est un projet de portfolio : une application web complète, sans framework ni back-end, écrite en HTML, CSS et JavaScript natif. Le code est public sur GitHub.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>Reprenez la main sur votre recherche</h2>
+        <p>Ouvrez le tableau de bord, il est déjà rempli de données d'exemple. Remplacez-les par les vôtres en deux minutes.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="app.html">Ouvrir l'application</a>
+          <a class="btn btn-outline btn-lg" href="#tarifs">Voir les tarifs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17c3.6 0 4.4-9 8-9s4.4 9 6 9"/><circle cx="19" cy="17" r="1.6" fill="currentColor" stroke="none"/></svg></span>
+          Relance
+        </a>
+        <p class="footer-about">Le suivi de candidatures qui tient vos promesses. Sans compte, sans serveur : vos données restent chez vous.</p>
+      </div>
+      <div>
+        <h5>Produit</h5>
+        <ul>
+          <li><a href="app.html">Tableau de bord</a></li>
+          <li><a href="app.html#/tableau">Tableau des étapes</a></li>
+          <li><a href="app.html#/analytique">Analytique</a></li>
+          <li><a href="#tarifs">Tarifs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Ressources</h5>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="app.html#/parametres">Paramètres et export</a></li>
+          <li><a href="https://github.com/housamemaazouz/jobtrack" rel="noopener">Code source</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Légal</h5>
+        <ul>
+          <li><a href="#faq">Données et confidentialité</a></li>
+          <li><a href="#faq">Mentions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Relance — projet de démonstration. Données d'exemple fictives.</span>
+      <span>Fait avec HTML, CSS et JavaScript natif.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---- live product frames: scale the real app into the page ---- */
+(function () {
+  function fit() {
+    document.querySelectorAll('[data-shot]').forEach(function (stage) {
+      var frame = stage.querySelector('iframe');
+      if (!frame) return;
+      var w = stage.clientWidth;
+      var mobile = window.innerWidth < 620;
+      var base = mobile ? 390 : parseInt(stage.getAttribute('data-base') || '0', 10);
+      if (!base) base = 1440;
+      var frameH = mobile ? 820 : 900;
+      var scale = w / base;
+      frame.style.width = base + 'px';
+      frame.style.height = frameH + 'px';
+      frame.style.transform = 'scale(' + scale + ')';
+      stage.style.height = Math.round(frameH * scale) + 'px';
+    });
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  document.addEventListener('DOMContentLoaded', fit);
+  fit();
+
+  /* ---- nav shadow ---- */
+  var nav = document.querySelector('[data-navbar]');
+  var onScroll = function () {
+    if (!nav) return;
+    nav.classList.toggle('is-stuck', window.scrollY > 8);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---- reveal on scroll ---- */
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '-40px 0px -60px' });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('is-in'); });
+  }
+  /* safety: never leave a section invisible if the observer never fires */
+  setTimeout(function () {
+    document.querySelectorAll('.reveal:not(.is-in)').forEach(function (el) { el.classList.add('is-in'); });
+  }, 1200);
+
+  /* ---- pricing period ---- */
+  var prices = { pro: ['4,90 €', '47 €'], team: ['12 €', '115 €'] };
+  document.querySelectorAll('[data-period]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var period = btn.getAttribute('data-period');
+      document.querySelectorAll('[data-period]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      Object.keys(prices).forEach(function (k) {
+        var el = document.querySelector('[data-price="' + k + '"]');
+        if (el) el.textContent = period === 'year' ? prices[k][1] : prices[k][0];
+      });
+      document.querySelectorAll('[data-period-label]').forEach(function (el) {
+        var isTeam = el.parentNode.querySelector('[data-price="team"]');
+        var unit = isTeam ? '/ utilisateur' : '';
+        el.textContent = period === 'year' ? '/ an' + (isTeam ? ' et par utilisateur' : '') : '/ mois' + unit;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
