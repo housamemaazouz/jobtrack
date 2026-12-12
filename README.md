@@ -34,3 +34,7 @@ python3 -m http.server 8000
 ## Notes
 
 Les données de démonstration, les témoignages et les offres payantes sont illustratifs. Aucun paiement, aucun compte, aucun serveur : tout vit dans le navigateur du visiteur.
+
+## Relance / CV Atelier
+
+Ces deux sites partagent un profil et un historique de documents via `localStorage`, décrit dans [BRIDGE.md](BRIDGE.md) et `bridge.js`.
