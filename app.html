@@ -43,6 +43,7 @@
     </div>
 
     <div class="side-foot">
+      <a class="nav-item" href="https://housamemaazouz.github.io/cv-studio/" data-cvatelier target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M19 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7z"/><path d="M9 13h6M9 17h4"/></svg>CV Atelier</a>
       <a class="nav-item" href="#/parametres" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9 4.6 1.6 1.6 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v0a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>Paramètres</a>
       <button class="user-chip" data-nav-user>
         <span class="avatar" data-user-initials>H</span>
@@ -77,6 +78,7 @@
 
 <div id="drawer-host"></div>
 
+<script src="assets/js/bridge.js"></script>
 <script src="assets/js/ui.js"></script>
 <script src="assets/js/store.js"></script>
 <script src="assets/js/charts.js"></script>
@@ -93,9 +95,10 @@
       var nameEl = document.querySelector('[data-user-name]');
       var roleEl = document.querySelector('[data-user-role]');
       var initEl = document.querySelector('[data-user-initials]');
-      if (nameEl) nameEl.textContent = s.userName || 'Vous';
+      var shared = window.Bridge ? Bridge.profileName() : '';
+      if (nameEl) nameEl.textContent = shared || s.userName || 'Vous';
       if (roleEl) roleEl.textContent = s.targetRole || 'Recherche d\'emploi';
-      if (initEl) initEl.textContent = UI.initials(s.userName || 'Vous');
+      if (initEl) initEl.textContent = UI.initials(shared || s.userName || 'Vous');
     }
     syncUser();
     Store.subscribe(syncUser);
